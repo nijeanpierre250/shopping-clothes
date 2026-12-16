@@ -1,16 +1,44 @@
-# React + Vite
+# Rut Brand
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive fashion storefront for Rut Brand, inspired by Kigali and designed to showcase clothing, outerwear, and sneakers.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies and start the local development server:
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Vite prints the local URL when the server is ready.
 
-## Expanding the Oxlint configuration
+## Available commands
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create a production build in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run Oxlint on the project. |
+
+## Storefront features
+
+- Responsive Rut Brand homepage, navigation, collection highlights, and footer.
+- Product catalog with category filters, search, sample prices, and size/color selectors.
+- Frontend wishlist with a saved-items drawer, item removal, and add-to-bag actions.
+- Frontend shopping bag with size/color variants, quantity controls, and a subtotal.
+- Product and brand imagery sourced from `src/assets/`.
+
+## Project structure
+
+- `src/Components/Header.jsx` — navigation, category links, search, wishlist, and shopping bag controls.
+- `src/Components/Pages/Home.jsx` — homepage content, sample catalog, wishlist, and bag interactions.
+- `src/App.css` — storefront and responsive component styles.
+- `src/index.css` — global styles and focus states.
+- `src/assets/` — supplied brand mark, fashion photography, and sneaker images.
+- `public/favicon.svg` — Rut Brand favicon.
+
+## Backend status
+
+This project currently contains the frontend only. Product data and prices are sample values in `Home.jsx`; wishlist and bag state are kept in the browser session and reset on refresh. Checkout, payment, accounts, product inventory, and persistent saved items are not connected to a backend yet.
