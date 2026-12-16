@@ -204,7 +204,7 @@ export default function Home() {
       <main>
         <section className="hero" id="home">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Kigali, Rwanda · Est. 2024</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> Kigali, Rwanda · Est. © {new Date().getFullYear()}</p>
             <h1>RUT<br /><span>BRAND</span></h1>
             <p className="hero-description">
               Welcome to <strong>Rut Brand</strong>, where fashion is more than just clothing; it&apos;s a cultural conversation. We celebrate the beauty of Rwanda, sharing our creativity with the world.
