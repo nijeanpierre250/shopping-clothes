@@ -1,86 +1,132 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import airJordan from "../../assets/White Air Jordan Sneaker Profile.png";
 import flowerMark from "../../assets/SF.png";
-import floralSet from "../../assets/images (2).jpg";
-import blueSneakers from "../../assets/images (5).jpg";
-import navySneakers from "../../assets/images (6).jpg";
-import goldLook from "../../assets/image1.png";
-import pufferJacket from "../../assets/image2.png";
-import leatherLook from "../../assets/image3.png";
 import Header from "../Header";
+
+const fashionImage = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`;
 
 const products = [
   {
     id: "after-hours",
-    name: "After Hours Tailored Set",
-    description: "Black & gold · Men's wear",
+    name: "The Modern Tailored Set",
+    description: "Black · Men's wear",
     category: "Men's Wear",
     price: 185000,
-    image: goldLook,
-    imageAlt: "Model wearing a black jacket with gold detail and tailored trousers",
+    image: fashionImage("photo-1529139574466-a303027c1d8b"),
+    imageAlt: "Fashion model in a contemporary tailored outfit",
     badge: "THE EDIT",
   },
   {
     id: "weekend-puffer",
-    name: "The Weekend Puffer",
-    description: "Charcoal · Outerwear",
+    name: "City Lights Jacket",
+    description: "Black · Outerwear",
     category: "Men's Wear",
     price: 220000,
-    image: pufferJacket,
-    imageAlt: "Charcoal puffer jacket with a warm fur-trimmed hood",
+    image: fashionImage("photo-1551028719-00167b16eac5"),
+    imageAlt: "Black leather jacket styled for a city look",
     badge: "BESTSELLER",
   },
   {
     id: "city-leather",
-    name: "City Leather Jacket",
-    description: "Black · Men's wear",
+    name: "Everyday Essentials",
+    description: "Neutral · Men's wear",
     category: "Men's Wear",
-    price: 245000,
-    image: leatherLook,
-    imageAlt: "Model wearing a black leather jacket and white shirt",
-    badge: "",
-  },
-  {
-    id: "botanical-set",
-    name: "Botanical Co-ord",
-    description: "Olive · Women's wear",
-    category: "Women's Wear",
-    price: 160000,
-    image: floralSet,
-    imageAlt: "Model in a relaxed olive-green embroidered two-piece outfit",
+    price: 98000,
+    image: fashionImage("photo-1523398002811-999ca8dec234"),
+    imageAlt: "Modern casual menswear collection",
     badge: "NEW",
   },
   {
-    id: "jordan-white",
-    name: "Air Jordan 4 Retro",
-    description: "White / Ice Blue · Sneakers",
+    id: "botanical-set",
+    name: "Soft Form Co-ord",
+    description: "Earth tones · Women's wear",
+    category: "Women's Wear",
+    price: 160000,
+    image: fashionImage("photo-1539109136881-3be0616acf4b"),
+    imageAlt: "Woman wearing a polished contemporary outfit",
+    badge: "JUST IN",
+  },
+  {
+    id: "weekend-denim",
+    name: "Weekend Denim",
+    description: "Classic blue · Women's wear",
+    category: "Women's Wear",
+    price: 125000,
+    image: fashionImage("photo-1543076447-215ad9ba6923"),
+    imageAlt: "Woman styling a relaxed denim outfit",
+    badge: "",
+  },
+  {
+    id: "city-dress",
+    name: "The City Dress",
+    description: "Black · Women's wear",
+    category: "Women's Wear",
+    price: 145000,
+    image: fashionImage("photo-1515886657613-9f3515b0c78f"),
+    imageAlt: "Model in a confident street-style fashion look",
+    badge: "BESTSELLER",
+  },
+  {
+    id: "red-runner",
+    name: "Redline Runner",
+    description: "Varsity red · Sneakers",
     category: "Sneakers",
     price: 185000,
-    image: airJordan,
-    imageAlt: "White high-top Jordan sneaker with an icy blue sole",
+    image: fashionImage("photo-1542291026-7eec264c27ff"),
+    imageAlt: "Bright red performance sneaker photographed on a clean backdrop",
     badge: "JUST DROPPED",
   },
   {
     id: "blue-sneakers",
-    name: "Air Max Plus",
+    name: "Velocity Runner",
     description: "Black / Racer Blue · Sneakers",
     category: "Sneakers",
     price: 145000,
-    image: blueSneakers,
-    imageAlt: "Black running sneakers with bright blue details",
+    image: fashionImage("photo-1552346154-21d32810aba3"),
+    imageAlt: "Modern athletic sneakers in a studio setting",
     badge: "BESTSELLER",
     sale: true,
   },
   {
     id: "navy-sneakers",
-    name: "Dunk Low",
+    name: "Everyday Low",
     description: "Sail / Midnight Navy · Sneakers",
     category: "Sneakers",
     price: 98000,
-    image: navySneakers,
-    imageAlt: "Cream and navy low-top sneaker held in hand",
+    image: fashionImage("photo-1600185365483-26d7a4cc7519"),
+    imageAlt: "Neutral-toned lifestyle sneaker",
     badge: "",
     sale: true,
+  },
+  {
+    id: "street-high-top",
+    name: "Street High-Top",
+    description: "White / Heritage · Sneakers",
+    category: "Sneakers",
+    price: 155000,
+    image: fashionImage("photo-1608231387042-66d1773070a5"),
+    imageAlt: "High-top streetwear sneakers",
+    badge: "NEW",
+  },
+  {
+    id: "weekender-sneaker",
+    name: "Weekender Knit",
+    description: "Cream / Sand · Sneakers",
+    category: "Sneakers",
+    price: 112000,
+    image: fashionImage("photo-1495555961986-6d4c1ecb7be3"),
+    imageAlt: "Minimal cream-colored everyday sneakers",
+    badge: "",
+    sale: true,
+  },
+  {
+    id: "canvas-low",
+    name: "Canvas Low",
+    description: "White / Natural · Sneakers",
+    category: "Sneakers",
+    price: 85000,
+    image: fashionImage("photo-1525966222134-fcfa99b8ae77"),
+    imageAlt: "Classic white canvas low-top shoes",
+    badge: "",
   },
 ];
 
@@ -207,14 +253,14 @@ export default function Home() {
             <p className="eyebrow"><span className="eyebrow-line" /> Kigali, Rwanda · Est. © {new Date().getFullYear()}</p>
             <h1>RUT<br /><span>BRAND</span></h1>
             <p className="hero-description">
-              Welcome to <strong>Rut Brand</strong>, where fashion is more than just clothing; it&apos;s a cultural conversation. We celebrate the beauty of Rwanda, sharing our creativity with the world.
+              Everyday essentials, standout sneakers, and considered pieces. Discover the new season of <strong>Rut Brand</strong>, inspired by Kigali and made to move with you.
             </p>
             <a className="button button-gold" href="#collections">Shop now <span aria-hidden="true">→</span></a>
           </div>
 
           <div className="hero-portrait">
             <div className="portrait-shape" />
-            <img src={goldLook} alt="Model wearing a black jacket with gold accents and tailored trousers" fetchPriority="high" />
+            <img src={fashionImage("photo-1529139574466-a303027c1d8b")} alt="Model in a red top and black streetwear jacket" fetchPriority="high" />
             <span className="portrait-caption">THE CITY UNIFORM · 01</span>
           </div>
 
@@ -231,8 +277,8 @@ export default function Home() {
             <span className="heading-rule" />
             <div>
               <p className="eyebrow"><span className="eyebrow-line" /> THE RUT BRAND EDIT</p>
-              <h2>COLLECTIONS</h2>
-              <p>FASHION FOR EVERYONE</p>
+              <h2>THE COLLECTION</h2>
+              <p>GOOD STYLE. EVERY DAY.</p>
             </div>
             <span className="heading-rule" />
             <img className="collection-flower" src={flowerMark} alt="SF flower emblem" loading="lazy" />
@@ -278,15 +324,15 @@ export default function Home() {
 
             <div className="category-gallery" aria-label="Shop our collections">
               <a className="category-card category-card-gold" href="#products" onClick={() => setActiveCategory("Men's Wear")}>
-                <img src={goldLook} alt="Black and gold men's tailored look" loading="lazy" />
+                <img src={fashionImage("photo-1523398002811-999ca8dec234")} alt="Modern menswear collection" loading="lazy" />
                 <span className="category-card-label"><small>01 · THE STATEMENT</small><strong>Men&apos;s edit <span>↗</span></strong></span>
               </a>
               <a className="category-card category-card-puffer" href="#products" onClick={() => setActiveCategory("Men's Wear")}>
-                <img src={pufferJacket} alt="Charcoal fur-hood puffer jacket" loading="lazy" />
+                <img src={fashionImage("photo-1551028719-00167b16eac5")} alt="Black leather jacket styled for the city" loading="lazy" />
                 <span className="category-card-label"><small>02 · OUTERWEAR</small><strong>Layer up <span>↗</span></strong></span>
               </a>
               <a className="category-card category-card-floral" href="#products" onClick={() => setActiveCategory("Women's Wear")}>
-                <img src={floralSet} alt="Olive embroidered women's co-ord" loading="lazy" />
+                <img src={fashionImage("photo-1539109136881-3be0616acf4b")} alt="Contemporary women's fashion look" loading="lazy" />
                 <span className="category-card-label"><small>03 · THE EVERYDAY</small><strong>Women&apos;s edit <span>↗</span></strong></span>
               </a>
             </div>
@@ -297,7 +343,7 @@ export default function Home() {
           <div className="shop-heading">
             <div>
               <p className="eyebrow"><span className="eyebrow-line" /> FIND YOUR FIT</p>
-              <h2>A good look<br /><span>starts here.</span></h2>
+              <h2>Find your<br /><span>next favourite.</span></h2>
             </div>
             <div className="catalog-tools">
               <div className="category-filters" role="group" aria-label="Filter products by category">

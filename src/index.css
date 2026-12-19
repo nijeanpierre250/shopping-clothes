@@ -60,3 +60,22 @@ select:focus-visible {
   color: #fff;
   background: #89551f;
 }
+
+.hero-portrait {
+  perspective: 1000px;
+}
+
+.hero-portrait img {
+  transform-style: preserve-3d;
+  animation: portrait-float 7s ease-in-out infinite;
+  transition: filter 400ms ease;
+}
+
+.hero-portrait:hover img {
+  filter: drop-shadow(0 22px 24px #0002);
+}
+
+@keyframes portrait-float {
+  0%, 100% { transform: translateY(0) rotateY(-2deg); }
+  50% { transform: translateY(-8px) rotateY(2deg); }
+}

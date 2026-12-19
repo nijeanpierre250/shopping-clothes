@@ -25,10 +25,10 @@ Vite prints the local URL when the server is ready.
 ## Storefront features
 
 - Responsive Rut Brand homepage, navigation, collection highlights, and footer.
-- Product catalog with category filters, search, sample prices, and size/color selectors.
+- Expanded fashion and sneaker catalog with category filters, search, sample prices, and size/color selectors.
 - Frontend wishlist with a saved-items drawer, item removal, and add-to-bag actions.
 - Frontend shopping bag with size/color variants, quantity controls, and a subtotal.
-- Product and brand imagery sourced from `src/assets/`.
+- High-resolution fashion photography loaded from the Unsplash image CDN, plus the Rut Brand emblem from `src/assets/`.
 
 ## Project structure
 
@@ -36,7 +36,7 @@ Vite prints the local URL when the server is ready.
 - `src/Components/Pages/Home.jsx` — homepage content, sample catalog, wishlist, and bag interactions.
 - `src/App.css` — storefront and responsive component styles.
 - `src/index.css` — global styles and focus states.
-- `src/assets/` — supplied brand mark, fashion photography, and sneaker images.
+- `src/assets/` — supplied brand emblem.
 - `public/favicon.svg` — Rut Brand favicon.
 
 ## Backend status
